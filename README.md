@@ -1,11 +1,10 @@
 # yin_pitch_ffi
 
 [![pub package](https://img.shields.io/pub/v/yin_pitch_ffi.svg)](https://pub.dev/packages/yin_pitch_ffi)
-[![Platform](https://img.shields.io/pub/platform/yin_pitch_ffi)](https://pub.dev/packages/yin_pitch_ffi)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Web-blue.svg)](https://pub.dev/packages/yin_pitch_ffi)
 [![pub points](https://img.shields.io/pub/points/yin_pitch_ffi)](https://pub.dev/packages/yin_pitch_ffi/score)
-[![pub points](https://img.shields.io/pub/points/yin_pitch_ffi)](https://pub.dev/packages/yin_pitch_ffi/score)
-[![Native C++17](https://img.shields.io/badge/Native-C%2B%2B17%20dart%3Affi-654FF0.svg)](https://dart.dev/interop/c-interop)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Engine](https://img.shields.io/badge/Engine-C%2B%2B17%20FFI%20%2B%20WASM-6f42c1.svg)](https://pub.dev/packages/yin_pitch_ffi)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 Ultra-fast **native C++17** real-time pitch detection and acoustic telemetry engine for Flutter via zero-copy **`dart:ffi`**, powered by the **YIN fundamental frequency estimator** (de Cheveigné & Kawahara) with parabolic sub-sample interpolation, median smoothing, and three-dimensional acoustic telemetry (`Hz`, `clarity`, and `RMS`).
 
