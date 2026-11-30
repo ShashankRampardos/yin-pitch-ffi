@@ -1,7 +1,9 @@
 # yin_pitch_ffi
 
 [![pub package](https://img.shields.io/pub/v/yin_pitch_ffi.svg)](https://pub.dev/packages/yin_pitch_ffi)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-blue.svg)](https://flutter.dev/)
+[![Platform](https://img.shields.io/pub/platform/yin_pitch_ffi)](https://pub.dev/packages/yin_pitch_ffi)
+[![pub points](https://img.shields.io/pub/points/yin_pitch_ffi)](https://pub.dev/packages/yin_pitch_ffi/score)
+[![pub points](https://img.shields.io/pub/points/yin_pitch_ffi)](https://pub.dev/packages/yin_pitch_ffi/score)
 [![Native C++17](https://img.shields.io/badge/Native-C%2B%2B17%20dart%3Affi-654FF0.svg)](https://dart.dev/interop/c-interop)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
