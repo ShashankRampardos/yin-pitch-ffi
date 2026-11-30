@@ -1,3 +1,7 @@
+/// High-performance real-time fundamental frequency (pitch) estimation
+/// powered by a native C++17 YIN algorithm via `dart:ffi`.
+library yin_pitch_ffi;
+
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:math' as math;
@@ -29,13 +33,24 @@ typedef _PushInt16Dart = void Function(Pointer<_SfeEngine>, Pointer<Int16>, int,
 typedef _VoidEngineC = Void Function(Pointer<_SfeEngine>);
 typedef _VoidEngineDart = void Function(Pointer<_SfeEngine>);
 
+/// Acoustic pitch estimation telemetry returned by [YinPitchEngine].
 class PitchResult {
+  /// Estimated fundamental frequency in Hertz (Hz), or `0.0` if unvoiced.
   final double frequency;
+
+  /// Harmonic periodicity confidence score in the range `0.0` to `1.0`.
   final double clarity;
+
+  /// Root-mean-square signal amplitude in the range `0.0` to `1.0`.
   final double rms;
+
+  /// Native C++ FFI execution time in microseconds.
   final double computeUs;
+
+  /// Monotonically increasing analysis hop counter.
   final int hopIndex;
 
+  /// Creates an immutable [PitchResult] telemetry snapshot.
   const PitchResult({
     required this.frequency,
     required this.clarity,
@@ -45,6 +60,9 @@ class PitchResult {
   });
 }
 
+/// Stateful native YIN pitch detection engine backed by pre-allocated FFI memory.
+///
+/// Call [dispose] when finished to release native C++ and heap resources.
 class YinPitchEngine {
   static DynamicLibrary _openLib() {
     if (Platform.isAndroid || Platform.isLinux) {
@@ -76,6 +94,8 @@ class YinPitchEngine {
   Pointer<_SfeEngine>? _engine;
   bool _disposed = false;
 
+  /// Initializes the native YIN engine and allocates reusable FFI buffers
+  /// up to [maxChunkSize] samples per call.
   YinPitchEngine({int maxChunkSize = 8192})
       : _maxChunkSize = maxChunkSize,
         _lib = _openLib() {
@@ -102,6 +122,8 @@ class YinPitchEngine {
     configure();
   }
 
+  /// Updates DSP parameters such as [sampleRate], [frameSize], [hopSize],
+  /// frequency bounds ([minFreq]–[maxFreq]), [yinThreshold], and [smoothingWindow].
   void configure({
     int sampleRate = 44100,
     int frameSize = 2048,
@@ -120,6 +142,8 @@ class YinPitchEngine {
     }
   }
 
+  /// Pushes normalized `[-1.0, 1.0]` 32-bit float audio [samples] into the
+  /// internal ring buffer and returns the latest [PitchResult].
   PitchResult process(Float32List samples) {
     final count = math.min(samples.length, _maxChunkSize);
     _floatBuffer.asTypedList(count).setAll(0, samples.take(count));
@@ -138,6 +162,8 @@ class YinPitchEngine {
     );
   }
 
+  /// Pushes signed 16-bit PCM audio [samples] directly from a microphone
+  /// stream and returns the latest [PitchResult].
   PitchResult processInt16(Int16List samples) {
     final count = math.min(samples.length, _maxChunkSize);
     _int16Buffer.asTypedList(count).setAll(0, samples.take(count));
@@ -156,6 +182,8 @@ class YinPitchEngine {
     );
   }
 
+  /// Analyzes a single standalone frame of float [samples] without using
+  /// the streaming ring buffer or median smoother.
   PitchResult processFrame(Float32List samples) {
     final count = math.min(samples.length, _maxChunkSize);
     _floatBuffer.asTypedList(count).setAll(0, samples.take(count));
@@ -174,10 +202,12 @@ class YinPitchEngine {
     );
   }
 
+  /// Clears the internal ring buffer and median smoother state.
   void reset() {
     if (_engine != null) _reset(_engine!);
   }
 
+  /// Destroys the native C++ engine instance and frees allocated FFI memory.
   void dispose() {
     if (_disposed) return;
     _disposed = true;

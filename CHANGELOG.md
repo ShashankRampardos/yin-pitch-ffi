@@ -1,5 +1,10 @@
-﻿## 0.1.0
+﻿## 0.1.1
 
-* Initial release of yin_pitch_ffi.
-* Native C++17 YIN fundamental frequency estimation engine with CMNDF, parabolic sub-sample interpolation, and median smoothing.
-* Zero-copy dart:ffi bridge supporting Float32 and Int16 PCM streams across Android, iOS, Windows, macOS, and Linux.
+- Added full dartdoc API documentation across all public classes, fields, and methods.
+- Fixed GitHub repository and homepage URLs in `pubspec.yaml`.
+
+## 0.1.0
+
+- Initial release of yin_pitch_ffi.
+- Native C++17 YIN fundamental frequency estimation engine with CMNDF, parabolic sub-sample interpolation, and median smoothing.
+- Zero-copy dart:ffi bridge supporting Float32 and Int16 PCM streams across Android, iOS, Windows, macOS, and Linux.
