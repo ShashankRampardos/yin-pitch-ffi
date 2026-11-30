@@ -1,4 +1,10 @@
-﻿## 0.1.1
+﻿## 0.2.0
+
+- Added Flutter Web support powered by the compiled Emscripten WebAssembly backend (`sfe_wasm.js` / `sfe_wasm.wasm`) via `dart:js_interop`.
+- Split native `dart:ffi` and Web WASM implementations using conditional exports (`dart.library.js_interop`).
+- Replaced named `library` directive with unnamed `library;` for clean static analysis.
+
+## 0.1.1
 
 - Added full dartdoc API documentation across all public classes, fields, and methods.
 - Fixed GitHub repository and homepage URLs in `pubspec.yaml`.
