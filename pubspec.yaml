@@ -1,6 +1,6 @@
 name: yin_pitch_ffi
 description: Ultra-low-latency native C++ YIN pitch and fundamental frequency detection engine for Flutter via zero-copy dart:ffi and WebAssembly.
-version: 0.2.0
+version: 0.2.1
 homepage: https://github.com/ShashankRampardos/yin-pitch-ffi
 repository: https://github.com/ShashankRampardos/yin-pitch-ffi
 

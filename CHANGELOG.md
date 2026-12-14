@@ -1,4 +1,8 @@
-﻿## 0.2.0
+﻿## 0.2.1
+
+- Fixed Web WASM engine initialization and pitch detection stability issues in `engine_web.dart`.
+
+## 0.2.0
 
 - Added Flutter Web support powered by the compiled Emscripten WebAssembly backend (`sfe_wasm.js` / `sfe_wasm.wasm`) via `dart:js_interop`.
 - Split native `dart:ffi` and Web WASM implementations using conditional exports (`dart.library.js_interop`).
